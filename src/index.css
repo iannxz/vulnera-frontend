@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vulnera — design tokens. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Core palette */
+    --bg: 0 0% 4%;
+    --surface: 0 0% 7%;
+    --surface-2: 0 0% 10%;
+    --ink: 40 12% 92%;
+    --ink-dim: 40 8% 65%;
+    --metal: 220 6% 45%;
+    --line: 0 0% 16%;
+    --accent: 268 83% 62%;
+    --accent-glow: 268 100% 70%;
+    --danger: 0 72% 55%;
+
+    /* shadcn semantic mapping (dark by default) */
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--surface);
+    --card-foreground: var(--ink);
+    --popover: var(--surface);
+    --popover-foreground: var(--ink);
+    --primary: var(--accent);
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--ink);
+    --muted: var(--surface-2);
+    --muted-foreground: var(--ink-dim);
+    --accent-foreground: 0 0% 100%;
+    --destructive: var(--danger);
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--accent);
+    --radius: 0.25rem;
+
+    --shadow-glow: 0 0 0 1px hsl(var(--accent) / 0.6), 0 8px 40px -10px hsl(var(--accent) / 0.55);
+    --gradient-radial-accent: radial-gradient(circle at 50% 50%, hsl(var(--accent) / 0.25), transparent 60%);
+  }
+
+  /* Force dark — site is always dark */
+  html { color-scheme: dark; }
+
+  * { @apply border-border; }
+  html, body, #root { @apply bg-background text-foreground; min-height: 100%; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: hsl(var(--accent) / 0.4); color: hsl(var(--ink)); }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.025em; }
+  .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.02em; }
+
+  .text-ink { color: hsl(var(--ink)); }
+  .text-ink-dim { color: hsl(var(--ink-dim)); }
+  .text-metal { color: hsl(var(--metal)); }
+  .text-accent { color: hsl(var(--accent)); }
+  .bg-bg { background: hsl(var(--bg)); }
+  .bg-surface { background: hsl(var(--surface)); }
+  .bg-surface-2 { background: hsl(var(--surface-2)); }
+  .border-line { border-color: hsl(var(--line)); }
+  .border-accent { border-color: hsl(var(--accent)); }
+
+  .glow-accent { box-shadow: var(--shadow-glow); }
+  .grid-tech-bg {
+    background-image:
+      linear-gradient(hsl(var(--line) / 0.6) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--line) / 0.6) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .clip-mask-hidden { clip-path: inset(0 0 100% 0); }
+  .clip-mask-shown { clip-path: inset(0 0 0 0); }
+
+  .perspective-1200 { perspective: 1200px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+  /* Hide scrollbar but keep scroll */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
